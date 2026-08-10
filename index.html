@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For S ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            /* PINK BACKGROUND */
+            background:
+                radial-gradient(
+                    circle at center,
+                    #ffd6e7 0%,
+                    #ffb6d2 40%,
+                    #ff8fba 70%,
+                    #ff6fa5 100%
+                );
+        }
+
+        /* Soft glowing background */
+
+        body::before {
+            content: "";
+            position: fixed;
+
+            width: 500px;
+            height: 500px;
+
+            left: 50%;
+            top: 42%;
+
+            transform: translate(-50%, -50%);
+
+            background: rgba(255,255,255,0.35);
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            animation: glow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+
+            from {
+                transform:
+                    translate(-50%, -50%)
+                    scale(0.8);
+
+                opacity: 0.5;
+            }
+
+            to {
+                transform:
+                    translate(-50%, -50%)
+                    scale(1.2);
+
+                opacity: 0.9;
+            }
+        }
+
+        /* HEART CONTAINER */
+
+        #heart {
+            position: absolute;
+
+            width: 700px;
+            height: 600px;
+
+            left: 50%;
+            top: 43%;
+
+            transform:
+                translate(-50%, -50%);
+
+            z-index: 2;
+        }
+
+        /* S letters forming heart */
+
+        .s {
+            position: absolute;
+
+            color: #e91e63;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            text-shadow:
+                0 0 5px #ff477e,
+                0 0 12px rgba(255,255,255,0.7);
+
+            opacity: 0;
+
+            animation:
+                appear 0.3s forwards;
+        }
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* BIG S IN THE CENTER */
+
+        .center-s {
+
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            z-index: 10;
+
+            font-size: 155px;
+
+            font-weight: bold;
+
+            color: #ff1744;
+
+            text-shadow:
+                0 0 5px white,
+                0 0 15px #ff1744,
+                0 0 30px #ff477e,
+                0 0 60px rgba(255,23,68,0.6);
+
+            opacity: 0;
+
+            animation:
+                centerAppear 2s ease forwards,
+                heartbeat 2s ease-in-out 4.5s infinite;
+        }
+
+        @keyframes centerAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(0.3);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(1);
+            }
+        }
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform:
+                    translate(-50%, -50%)
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    translate(-50%, -50%)
+                    scale(1.08);
+            }
+        }
+
+        /* QUOTE */
+
+        .quote {
+
+            position: absolute;
+
+            left: 50%;
+            top: 75%;
+
+            transform:
+                translateX(-50%);
+
+            width: 90%;
+            max-width: 700px;
+
+            text-align: center;
+
+            color: #8b123f;
+
+            font-size: 24px;
+
+            font-style: italic;
+
+            line-height: 1.6;
+
+            letter-spacing: 0.5px;
+
+            text-shadow:
+                0 1px 5px rgba(255,255,255,0.7);
+
+            opacity: 0;
+
+            animation:
+                quoteAppear 2s ease forwards;
+
+            animation-delay: 3.5s;
+        }
+
+        @keyframes quoteAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translate(-50%, 25px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translate(-50%, 0);
+            }
+        }
+
+        /* Floating heart emojis */
+
+        .floating-heart {
+
+            position: fixed;
+
+            bottom: -50px;
+
+            font-size: 25px;
+
+            pointer-events: none;
+
+            z-index: 1;
+
+            animation:
+                floatHeart linear forwards;
+        }
+
+        @keyframes floatHeart {
+
+            0% {
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(0.6);
+
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translateY(-110vh)
+                    rotate(360deg)
+                    scale(1.2);
+
+                opacity: 0;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            #heart {
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(0.55);
+            }
+
+            .center-s {
+                font-size: 155px;
+            }
+
+            .quote {
+
+                top: 72%;
+
+                font-size: 19px;
+
+                padding: 0 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- S HEART -->
+
+    <div id="heart">
+
+        <!-- Big S in the middle -->
+
+        <div class="center-s">
+            S
+        </div>
+
+    </div>
+
+    <!-- Romantic Quote -->
+
+    <div class="quote">
+
+        ❤️ “I’m the prisoner of your love,
+        and I do not seek freedom.” ❤️
+
+        <br>
+
+        💕✨
+
+    </div>
+
+    <script>
+
+        const heart =
+            document.getElementById("heart");
+
+        /*
+            Create heart coordinates
+        */
+
+        let points = [];
+
+        for (
+            let t = 0;
+            t < Math.PI * 2;
+            t += 0.045
+        ) {
+
+            let x =
+                16 *
+                Math.pow(
+                    Math.sin(t),
+                    3
+                );
+
+            let y =
+                13 *
+                Math.cos(t)
+                - 5 *
+                Math.cos(2 * t)
+                - 2 *
+                Math.cos(3 * t)
+                - Math.cos(4 * t);
+
+            points.push({
+
+                x:
+                    350 +
+                    x * 15,
+
+                y:
+                    300 -
+                    y * 15
+
+            });
+
+        }
+
+        /*
+            Create S letters
+            around the heart
+        */
+
+        let delay = 0;
+
+        points.forEach(function(point) {
+
+            const letter =
+                document.createElement("span");
+
+            letter.className = "s";
+
+            letter.innerHTML = "S";
+
+            letter.style.left =
+                point.x + "px";
+
+            letter.style.top =
+                point.y + "px";
+
+            letter.style.animationDelay =
+                delay + "s";
+
+            heart.appendChild(letter);
+
+            delay += 0.045;
+
+        });
+
+        /*
+            Floating heart emojis
+        */
+
+        const heartEmojis = [
+            "❤️",
+            "💕",
+            "💗",
+            "💖",
+            "💓",
+            "💞"
+        ];
+
+        function createHeartEmoji() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.className =
+                "floating-heart";
+
+            heart.innerHTML =
+                heartEmojis[
+                    Math.floor(
+                        Math.random() *
+                        heartEmojis.length
+                    )
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 +
+                Math.random() * 22) + "px";
+
+            heart.style.animationDuration =
+                (5 +
+                Math.random() * 5) + "s";
+
+            document.body.appendChild(
+                heart
+            );
+
+            setTimeout(function() {
+
+                heart.remove();
+
+            }, 10000);
+
+        }
+
+        /*
+            Keep creating hearts
+        */
+
+        setInterval(
+            createHeartEmoji,
+            500
+        );
+
+    </script>
+
+</body>
+</html>
